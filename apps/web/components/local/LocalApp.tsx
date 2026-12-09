@@ -18,7 +18,7 @@ import FireworksButton from '@/components/effects/FireworksButton';
 import ThemeEffects from '@/components/effects/ThemeEffects';
 import LocalDataPanel from './LocalDataPanel';
 import ServiceWorkerRegistration from './ServiceWorkerRegistration';
-import LicenseGate from '@/components/license/LicenseGate';
+import WelcomeGate from '@/components/local/WelcomeGate';
 
 const fontMap: Record<string, string> = {
   'noto-sans': "'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
@@ -30,7 +30,7 @@ const fontMap: Record<string, string> = {
 };
 
 export default function LocalApp() {
-  return <LicenseGate><LicensedLocalApp /></LicenseGate>;
+  return <WelcomeGate><LicensedLocalApp /></WelcomeGate>;
 }
 
 function LicensedLocalApp() {

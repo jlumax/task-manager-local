@@ -722,6 +722,30 @@ body[data-effects-disabled="true"] .success-border {
 }
 
 @media (max-width: 560px) {
+  .welcome-gate {
+    gap: 24px;
+    padding: 28px 20px;
+  }
+
+  .welcome-gate .license-kicker { margin-bottom: 16px; }
+  .welcome-gate .license-intro h1 { font-size: 2.35rem; line-height: 1.14; }
+  .welcome-title-break { display: none; }
+  .welcome-gate .license-intro > p { margin: 16px 0 22px; line-height: 1.6; }
+  .welcome-gate .license-promises { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .welcome-gate .license-promises span,
+  .welcome-gate .license-promises span + span { display: block; padding: 10px 7px; border: 0; }
+  .welcome-gate .license-promises span + span { border-left: 1px solid var(--border); }
+  .welcome-gate .license-promises svg { display: block; margin: 0 0 5px; }
+  .welcome-gate .license-promises strong,
+  .welcome-gate .license-promises small { display: block; font-size: .7rem; }
+  .welcome-gate .license-promises small { font-size: .62rem; }
+  .welcome-gate .license-form-panel { padding: 20px; }
+  .welcome-gate .license-seal { width: 44px; height: 44px; margin-bottom: 15px; }
+  .welcome-gate .license-form-panel h2 { font-size: 1.55rem; }
+  .welcome-gate .license-form-panel > p { margin-bottom: 16px; }
+  .welcome-gate .license-form-panel button { min-height: 48px; }
+  .welcome-gate .license-support { margin-top: 13px; }
+
   .license-promises {
     grid-template-columns: 1fr;
   }

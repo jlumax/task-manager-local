@@ -79,7 +79,7 @@ interface TaskStore {
   loadTasks: () => Promise<void>;
   setHighlightTaskId: (id: string | null) => void;
   setExpandedTaskId: (id: string | null) => void;
-  addTask: (title: string) => Promise<void>;
+  addTask: (title: string, projectId?: string) => Promise<string>;
   deleteTask: (id: string) => Promise<void>;
   toggleComplete: (id: string) => Promise<void>;
   addProgress: (taskId: string, content: string, images?: string[]) => Promise<void>;
@@ -819,11 +819,11 @@ export const useTaskStore = create<TaskStore>()(
         }
       },
 
-      addTask: async (title) => {
+      addTask: async (title, projectId) => {
         const createdAt = new Date().toISOString();
         const { currentProjectId, projects, currentWorkspaceId } = get();
         // 始终归属到一个项目：优先当前选中，其次第一个项目（默认项目）
-        const effectiveProjectId = currentProjectId || projects[0]?.id || null;
+        const effectiveProjectId = projectId || currentProjectId || projects[0]?.id || null;
         const task: Task = {
           id: String(Date.now()) + String(Math.floor(Math.random() * 10000)).padStart(4, '0'),
           code: generateTaskCode(createdAt),
@@ -846,6 +846,7 @@ export const useTaskStore = create<TaskStore>()(
         set((state) => ({ tasks: [task, ...state.tasks] }));
         await saveTask(task);
         await get()._pushChange('create', task.id, task);
+        return task.id;
       },
 
       deleteTask: async (id) => {

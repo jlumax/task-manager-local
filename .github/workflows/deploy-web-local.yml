@@ -37,12 +37,7 @@ jobs:
         working-directory: apps/web
         env:
           NEXT_PUBLIC_APP_MODE: local
-          NEXT_PUBLIC_LICENSE_REQUIRED: true
-          NEXT_PUBLIC_LICENSE_API_URL: https://license.taskdada.cn
-          NEXT_PUBLIC_LICENSE_VERIFY_KEY: ${{ vars.LICENSE_VERIFY_KEY }}
-        run: |
-          test -n "$NEXT_PUBLIC_LICENSE_VERIFY_KEY"
-          npm run build:local
+        run: npm run build:local
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
