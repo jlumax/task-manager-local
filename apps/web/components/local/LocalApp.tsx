@@ -20,6 +20,7 @@ import ThemeEffects from '@/components/effects/ThemeEffects';
 import LocalDataPanel from './LocalDataPanel';
 import DefaultThemeBackground from './DefaultThemeBackground';
 import ServiceWorkerRegistration from './ServiceWorkerRegistration';
+import VisitorStats from './VisitorStats';
 import WelcomeGate from '@/components/local/WelcomeGate';
 
 const fontMap: Record<string, string> = {
@@ -131,7 +132,8 @@ function LicensedLocalApp() {
           {currentView === 'map' && <TaskMapView />}
 
           <footer className="text-center py-5 text-xs text-muted mt-4 border-t border-border">
-            <p>数据仅保存在当前浏览器 · 建议定期导出 ZIP 备份</p>
+            <VisitorStats />
+            <p>任务数据仅保存在当前浏览器 · 建议定期导出 ZIP 备份</p>
             <p className="mt-1">&copy; 2026 韭菜鸽子. Local Edition.</p>
           </footer>
         </div>

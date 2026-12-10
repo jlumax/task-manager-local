@@ -4,7 +4,7 @@
   --local-card-highlight: color-mix(in srgb, var(--card) 92%, white 8%);
 }
 
-/* 静态矢量装饰：没有图片请求、滤镜或逐帧动画。 */
+/* 圣诞装饰使用静态 SVG 复用图形，不加载图片或运行动画。 */
 .local-default-backdrop {
   position: fixed;
   inset: 0;
@@ -12,15 +12,24 @@
   overflow: hidden;
   pointer-events: none;
   contain: strict;
-  background: linear-gradient(120deg, #f3f7f4, #fbfcfb 48%, #f4f8f5);
+  background: radial-gradient(ellipse at 50% 36%, #fffefa 15%, #f7f8f1 72%, #edf1e8);
 }
-.local-garden-waves { position: absolute; inset: 0; width: 100%; height: 100%; }
-.local-garden-sprig { position: absolute; width: clamp(150px, 15vw, 255px); height: auto; }
-.local-garden-sprig-top { top: -18px; right: -10px; opacity: .8; }
-.local-garden-sprig-bottom { bottom: 4vh; left: -8px; width: clamp(95px, 8vw, 140px); transform: rotate(180deg); opacity: .65; }
+.local-christmas-defs { position: absolute; }
+.local-christmas-snowfield { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; }
+.local-christmas-lights { position: absolute; top: 0; left: 0; width: 100%; height: 85px; opacity: .65; }
+.local-christmas-corner { position: absolute; top: -38px; width: clamp(260px, 25vw, 390px); height: auto; opacity: .8; }
+.local-christmas-corner-left { left: -36px; }
+.local-christmas-corner-right { right: -36px; transform: scaleX(-1); }
+.local-christmas-bottom { position: absolute; bottom: -16px; width: clamp(240px, 24vw, 350px); height: auto; }
+.local-christmas-village { left: -42px; opacity: .75; }
+.local-christmas-bough { right: -22px; opacity: .75; }
 @media (max-width: 768px) {
-  .local-garden-sprig-top { width: 120px; opacity: .6; }
-  .local-garden-sprig-bottom { width: 80px; opacity: .45; }
+  .local-christmas-corner { top: -32px; width: 225px; opacity: .62; }
+  .local-christmas-corner-left { left: -82px; }
+  .local-christmas-corner-right { right: -82px; }
+  .local-christmas-lights { height: 55px; opacity: .45; }
+  .local-christmas-village { left: -77px; width: 215px; opacity: .55; }
+  .local-christmas-bough { right: -78px; width: 220px; opacity: .55; }
 }
 
 .local-skin header {
@@ -443,4 +452,8 @@
   }
 
   .local-data-grid { grid-template-columns: 1fr; }
+}
+.local-visitor-stats {
+  margin: 0 0 6px;
+  font-variant-numeric: tabular-nums;
 }

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { CloudBaseAuthProvider } from "@/hooks/useCloudBaseAuth";
 import { isLocalMode } from "@/lib/app-mode";
+import { PageVisitTracker } from "@/components/local/VisitorStats";
 import "./globals.css";
 import "./original.css";
 import "./local.css";
@@ -85,6 +86,7 @@ export default function RootLayout({
         {isLocalMode && <link rel="manifest" href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/manifest.webmanifest`} />}
       </head>
       <body className="min-h-screen font-sans">
+        {isLocalMode && <PageVisitTracker />}
         {isLocalMode ? children : <CloudBaseAuthProvider>{children}</CloudBaseAuthProvider>}
       </body>
     </html>

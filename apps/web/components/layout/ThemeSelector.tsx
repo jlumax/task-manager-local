@@ -6,7 +6,7 @@ import { ThemeType } from '@/types';
 import { Palette } from 'lucide-react';
 
 const themes: { key: ThemeType; label: string; gradient: string }[] = [
-  { key: 'default', label: '简洁白', gradient: 'linear-gradient(135deg, #ffffff 0%, #f6f8fa 50%, #0969da 100%)' },
+  { key: 'default', label: '节日快乐', gradient: 'linear-gradient(135deg, #ffffff 0%, #f6f8fa 50%, #0969da 100%)' },
   { key: 'starry', label: '星空黑', gradient: 'linear-gradient(135deg, #0a0a1a 0%, #1a0a2e 100%)' },
   { key: 'morandi', label: '莫兰迪咖', gradient: 'linear-gradient(135deg, #d4c5b9 0%, #b8a99a 100%)' },
   { key: 'morandi-green', label: '莫兰迪绿', gradient: 'linear-gradient(135deg, #a8b5a0 0%, #8a9a7a 100%)' },

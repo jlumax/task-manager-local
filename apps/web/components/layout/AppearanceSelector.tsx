@@ -7,7 +7,7 @@ import { Check, ImagePlus, Palette, Sparkles, Trash2, Upload } from 'lucide-reac
 import { processCustomThemeImage } from '@/lib/custom-theme';
 
 const themes: { key: ThemeType; label: string; gradient: string }[] = [
-  { key: 'default', label: '简洁白', gradient: 'linear-gradient(135deg, #ffffff 0%, #e7efeb 100%)' },
+  { key: 'default', label: '节日快乐', gradient: 'linear-gradient(135deg, #ffffff 0%, #e7efeb 100%)' },
   { key: 'starry', label: '极光星空', gradient: 'linear-gradient(135deg, #28b984 0%, #0b8fa0 38%, #3b82c4 68%, #d74d91 100%)' },
   { key: 'morandi', label: '莫兰迪咖', gradient: 'linear-gradient(135deg, #d8cec5 0%, #a99584 100%)' },
   { key: 'morandi-blue', label: '莫兰迪蓝', gradient: 'linear-gradient(135deg, #b7c4cc 0%, #718999 100%)' },
