@@ -10,10 +10,11 @@ import { isLocalMode } from '@/lib/app-mode';
 
 interface HeaderProps {
   onShowLogin?: () => void;
+  onShowLocalData?: () => void;
   isAiOpen?: boolean;
 }
 
-export default function Header({ onShowLogin, isAiOpen = false }: HeaderProps) {
+export default function Header({ onShowLogin, onShowLocalData, isAiOpen = false }: HeaderProps) {
   const hydrated = useHydration();
   const {
     appTitle,
@@ -114,7 +115,7 @@ export default function Header({ onShowLogin, isAiOpen = false }: HeaderProps) {
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="搜索任务..."
+              placeholder="搜索任务、进展、项目..."
             />
             <button onClick={() => setSearchTerm(searchTerm)} aria-label="执行搜索"><Search size={17} /></button>
           </div>
@@ -159,9 +160,10 @@ export default function Header({ onShowLogin, isAiOpen = false }: HeaderProps) {
           <button
             type="button"
             className={`sync-status-button ${syncTone}`}
-            onClick={() => { if (!isLocalMode) retryPendingSync(); }}
-            data-tooltip={syncError || syncLabel}
-            aria-label={`${isLocalMode ? '保存' : '同步'}状态：${syncLabel}`}
+            onClick={() => { if (isLocalMode) onShowLocalData?.(); else retryPendingSync(); }}
+            data-tooltip={isLocalMode ? `本地数据 · ${syncLabel}` : syncError || syncLabel}
+            aria-label={isLocalMode ? '本地数据' : `同步状态：${syncLabel}`}
+            aria-haspopup={isLocalMode ? 'dialog' : undefined}
           >
             {isLocalMode
               ? <HardDrive size={16} strokeWidth={2.2} aria-hidden="true" />

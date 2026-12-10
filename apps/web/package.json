@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "dev:local": "NEXT_PUBLIC_APP_MODE=local next dev",
+    "dev:map": "node scripts/dev-task-map.mjs",
     "build": "next build",
     "build:local": "NEXT_PUBLIC_APP_MODE=local next build && node scripts/prune-local-build.mjs",
     "start": "next start",

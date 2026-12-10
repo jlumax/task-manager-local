@@ -14,6 +14,7 @@ interface MarkdownEditorProps {
   extra?: ReactNode;
   onPasteImage?: (files: File[]) => void;
   overlayStyle?: React.CSSProperties;
+  suggestedTemplate?: string;
 }
 
 function extractImageFiles(dataTransfer: DataTransfer | null): File[] {
@@ -43,6 +44,7 @@ export default function MarkdownEditor({
   extra,
   onPasteImage,
   overlayStyle,
+  suggestedTemplate,
 }: MarkdownEditorProps) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -150,6 +152,11 @@ export default function MarkdownEditor({
         <p className="text-xs text-muted mb-3">
           支持 Markdown：**粗体** *斜体* `代码` - 列表
         </p>
+        {suggestedTemplate && (
+          <button type="button" className="progress-template-button" onClick={() => setValue(value || suggestedTemplate)}>
+            使用进展提纲：完成了什么 / 遇到的问题 / 下一步
+          </button>
+        )}
         <textarea
           ref={textareaRef}
           value={value}

@@ -4,7 +4,7 @@ import { useRef, useCallback, useEffect } from 'react';
 import { Rocket } from 'lucide-react';
 import { useTaskStore } from '@/store/taskStore';
 import { luxuryColors } from './ThemeEffects';
-import { registerFireworksTrigger } from '@/lib/fireworks';
+import { createLaunchAllocator, registerFireworksTrigger } from '@/lib/fireworks';
 
 function getStoredPos(): { x: number; y: number } {
   if (typeof window === 'undefined') return { x: 0, y: 0 };
@@ -54,6 +54,7 @@ export default function FireworksButton() {
     rockets: [] as RocketObj[],
     particles: [] as Particle[],
     isActive: false,
+    launchId: 0,
     stopTimeout: null as ReturnType<typeof setTimeout> | null,
     textAnimationId: 0,
     currentText: '',
@@ -144,6 +145,7 @@ export default function FireworksButton() {
 
   const stop = useCallback(() => {
     const state = stateRef.current;
+    const launchId = ++state.launchId;
     state.isActive = false;
     if (animRef.current) {
       cancelAnimationFrame(animRef.current);
@@ -164,6 +166,7 @@ export default function FireworksButton() {
       canvas.style.opacity = '0';
 
       setTimeout(() => {
+        if (state.launchId !== launchId) return;
         const ctx = canvas.getContext('2d');
         if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
         canvas.style.transition = '';
@@ -347,6 +350,7 @@ export default function FireworksButton() {
     if (!canvas) return;
 
     const state = stateRef.current;
+    const launchId = ++state.launchId;
 
     // 如果之前有动画在运行，先停止
     if (state.stopTimeout) {
@@ -413,12 +417,14 @@ export default function FireworksButton() {
     const h = canvas.height;
     const centerX = w / 2;
     const centerY = h / 2;
+    const reserveLaunchX = createLaunchAllocator(w, 26);
 
     function createRocket(x: number, targetY: number, delay = 0) {
+      const launchX = reserveLaunchX(x);
       setTimeout(() => {
-        if (!state.isActive) return;
+        if (!state.isActive || state.launchId !== launchId) return;
         state.rockets.push({
-          x,
+          x: launchX,
           y: canvas!.height,
           targetY,
           speed: 6 + Math.random() * 4,
@@ -435,10 +441,11 @@ export default function FireworksButton() {
       delay: number,
       onExplode: (rx: number, ry: number) => void
     ) {
+      const launchX = reserveLaunchX(x);
       setTimeout(() => {
-        if (!state.isActive) return;
+        if (!state.isActive || state.launchId !== launchId) return;
         state.rockets.push({
-          x,
+          x: launchX,
           y: canvas!.height,
           targetY,
           speed: 6 + Math.random() * 4,
@@ -450,7 +457,7 @@ export default function FireworksButton() {
       }, delay);
     }
 
-    // 一波 - 25发连续升空（1.5秒内全部发射）
+    // 一波 - 26 发使用独立轨道连续升空（1.5 秒内全部发射）
     createRocket(centerX, centerY - 100, 0);
     createRocket(centerX - 200, centerY - 80, 60);
     createRocket(centerX + 200, centerY - 80, 120);

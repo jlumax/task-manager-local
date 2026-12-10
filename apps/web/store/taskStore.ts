@@ -1564,7 +1564,7 @@ export const useTaskStore = create<TaskStore>()(
       },
 
       getFilteredTasks: () => {
-        const { tasks, currentFilter, searchTerm, dateFilter, currentProjectId, currentWorkspaceId } = get();
+        const { tasks, projects, currentFilter, searchTerm, dateFilter, currentProjectId, currentWorkspaceId } = get();
         let filtered = [...tasks];
 
         // 工作区筛选：只显示当前工作区的任务
@@ -1637,10 +1637,11 @@ export const useTaskStore = create<TaskStore>()(
         }
 
         if (searchTerm.trim()) {
-          const term = searchTerm.toLowerCase();
+          const term = searchTerm.trim().toLowerCase();
           filtered = filtered.filter(
             (task) =>
               task.title.toLowerCase().includes(term) ||
+              projects.find((project) => project.id === task.projectId)?.name.toLowerCase().includes(term) ||
               task.progress.some((p) =>
                 p.content.toLowerCase().includes(term)
               )

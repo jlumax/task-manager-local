@@ -31,7 +31,7 @@ export type GanttMode = 'week' | 'month';
 
 export type GanttFilter = 'all' | 'active' | 'completed' | 'overdue';
 
-export type ViewType = 'list' | 'gantt' | 'notes';
+export type ViewType = 'list' | 'gantt' | 'notes' | 'map';
 
 export type ThemeType =
   | 'default'

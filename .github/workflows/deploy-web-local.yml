@@ -37,6 +37,8 @@ jobs:
         working-directory: apps/web
         env:
           NEXT_PUBLIC_APP_MODE: local
+          NEXT_PUBLIC_LICENSE_REQUIRED: "false"
+          NEXT_PUBLIC_TASK_MAP_API_URL: https://taskdada-task-map-api.jlumax.workers.dev
         run: npm run build:local
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

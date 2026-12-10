@@ -49,6 +49,7 @@ export default function TaskItem({ task, defaultExpanded = false, searchTerm = '
     currentPlanLimits,
     expandedTaskId,
     setExpandedTaskId,
+    projects,
   } = useTaskStore();
 
   const imageUploadBlocked = isLocalMode ? false : !isSignedIn || !(currentPlanLimits?.progressImage ?? false);
@@ -111,6 +112,14 @@ export default function TaskItem({ task, defaultExpanded = false, searchTerm = '
   }, [expandedTaskId, task.id]);
 
   const priorityClass = task.priority || 'medium';
+  const normalizedSearch = searchTerm.trim().toLowerCase();
+  const searchSource = normalizedSearch && !task.title.toLowerCase().includes(normalizedSearch)
+    ? task.progress.some((item) => item.content.toLowerCase().includes(normalizedSearch))
+      ? '进展命中'
+      : projects.find((project) => project.id === task.projectId)?.name.toLowerCase().includes(normalizedSearch)
+        ? '项目命中'
+        : null
+    : null;
   const priorityLabel =
     priorityClass === 'high' ? '高' : priorityClass === 'low' ? '低' : '中';
 
@@ -307,7 +316,7 @@ export default function TaskItem({ task, defaultExpanded = false, searchTerm = '
               checked={task.completed}
               onChange={handleToggleComplete}
             />
-            <div className="priority-selector-inline">
+            <div className="priority-selector-inline" onClick={(e) => e.stopPropagation()}>
               <div
                 className={`priority-dot high ${priorityClass === 'high' ? 'active' : ''}`}
                 onClick={() => setPriority(task.id, 'high')}
@@ -349,6 +358,7 @@ export default function TaskItem({ task, defaultExpanded = false, searchTerm = '
                 )
               )}
             </span>
+            {searchSource && <span className="local-search-hit">{searchSource}</span>}
           </div>
 
           <div className="task-meta-section">
@@ -542,6 +552,7 @@ export default function TaskItem({ task, defaultExpanded = false, searchTerm = '
         initialValue=""
         title="记录新进展"
         placeholder="在此输入进展内容..."
+        suggestedTemplate={'完成了什么：\n\n遇到的问题：\n\n下一步：'}
         onConfirm={handleAddProgress}
         onCancel={() => {
           setShowProgressEditor(false);

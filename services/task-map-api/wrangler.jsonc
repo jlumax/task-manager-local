@@ -1,0 +1,19 @@
+{
+  "name": "taskdada-task-map-api",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-11-10",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "secrets": { "required": ["TASK_MAP_API_KEY", "TASK_MAP_IDENTITY_SECRET"] },
+  "vars": {
+    "TASK_MAP_ALLOWED_ORIGINS": "https://taskdada.cn,https://www.taskdada.cn,https://jlumax.github.io",
+    "TASK_MAP_BASE_URL": "https://api.deepseek.com",
+    "TASK_MAP_MODEL": "deepseek-v4-flash"
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "MAP_STATE", "class_name": "MapState" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["MapState"] }],
+  "observability": { "enabled": false }
+}

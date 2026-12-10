@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { Database, MessagesSquare, X } from 'lucide-react';
+import { MessagesSquare, X } from 'lucide-react';
 import { useTaskStore } from '@/store/taskStore';
 import { LOCAL_WORKSPACE_ID } from '@/lib/app-mode';
 import { seedLocalDemoDataIfNeeded } from '@/lib/local-demo-data';
@@ -13,10 +13,12 @@ import AppearanceSelector from '@/components/layout/AppearanceSelector';
 import TaskList from '@/components/tasks/TaskList';
 import GanttChart from '@/components/gantt/GanttChart';
 import NotesView from '@/components/notes/NotesView';
+import TaskMapView from '@/components/map/TaskMapView';
 import MobileFloatBar from '@/components/layout/MobileFloatBar';
 import FireworksButton from '@/components/effects/FireworksButton';
 import ThemeEffects from '@/components/effects/ThemeEffects';
 import LocalDataPanel from './LocalDataPanel';
+import DefaultThemeBackground from './DefaultThemeBackground';
 import ServiceWorkerRegistration from './ServiceWorkerRegistration';
 import WelcomeGate from '@/components/local/WelcomeGate';
 
@@ -99,13 +101,14 @@ function LicensedLocalApp() {
     <div className="relative min-h-screen flex flex-col app-layout local-skin">
       <ServiceWorkerRegistration />
       <ThemeEffects />
+      {theme === 'default' && <DefaultThemeBackground />}
 
       {theme === 'rage' && <div className="rage-border" aria-hidden="true" />}
       {theme === 'success' && <div className="success-border" aria-hidden="true" />}
 
       <div className="main-content flex-1 flex flex-col">
         <div className="container relative z-10 w-full px-4 pt-4 pb-4 flex-1">
-          <Header />
+          <Header onShowLocalData={() => setShowData(true)} />
 
           <div className="view-toggle">
             <ViewToggle />
@@ -114,26 +117,18 @@ function LicensedLocalApp() {
             <button
               type="button"
               data-theme="btn"
-              className="view-btn local-data-button"
-              onClick={() => setShowData(true)}
-            >
-              <Database size={15} aria-hidden="true" />
-              本地数据
-            </button>
-            <button
-              type="button"
-              data-theme="btn"
               className="view-btn local-support-button"
               onClick={() => setShowSupport(true)}
             >
               <MessagesSquare size={15} aria-hidden="true" />
-              联系作者
+              赞赏作者
             </button>
           </div>
 
           {currentView === 'list' && <TaskList />}
           {currentView === 'gantt' && <GanttChart />}
           {currentView === 'notes' && <NotesView />}
+          {currentView === 'map' && <TaskMapView />}
 
           <footer className="text-center py-5 text-xs text-muted mt-4 border-t border-border">
             <p>数据仅保存在当前浏览器 · 建议定期导出 ZIP 备份</p>
@@ -162,10 +157,10 @@ function LicensedLocalApp() {
               <X size={18} />
             </button>
             <span className="local-kicker">SUPPORT THE AUTHOR</span>
-            <h2 id="local-support-title">和作者深入交流~</h2>
+            <h2 id="local-support-title">请作者喝杯咖啡~</h2>
             <Image
-              src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/support-qr.png`}
-              alt="作者微信二维码"
+              src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/qr-code.jpg`}
+              alt="作者赞赏码"
               width={258}
               height={258}
               priority

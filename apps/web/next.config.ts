@@ -18,6 +18,10 @@ const createConfig = (phase: string): NextConfig => ({
         async rewrites() {
           return [
             {
+              source: '/task-map-api/:path*',
+              destination: `${process.env.TASK_MAP_BACKEND_URL || 'http://127.0.0.1:4181'}/:path*`,
+            },
+            {
               source: '/api/:path*',
               destination: 'https://task-manager-d0glrvuo63bfe338e-1258107074.tcloudbaseapp.com/api/:path*',
             },
