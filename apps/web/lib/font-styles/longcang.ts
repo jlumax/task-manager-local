@@ -1,0 +1,3 @@
+import '@fontsource/long-cang/400.css';
+
+export {};

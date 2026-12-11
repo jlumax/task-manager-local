@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { CloudBaseAuthProvider } from "@/hooks/useCloudBaseAuth";
 import { isLocalMode } from "@/lib/app-mode";
 import { PageVisitTracker } from "@/components/local/VisitorStats";
+import "@fontsource-variable/noto-sans-sc";
 import "./globals.css";
 import "./original.css";
 import "./local.css";
@@ -78,11 +79,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="zh-CN" className="antialiased" suppressHydrationWarning>
+    <html lang="zh-CN" className="antialiased" data-font-family={isLocalMode ? 'noto-sans' : undefined} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link href={FONT_URL} rel="stylesheet" crossOrigin="anonymous" />
+        {!isLocalMode && <>
+          <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+          <link href={FONT_URL} rel="stylesheet" crossOrigin="anonymous" />
+        </>}
         {isLocalMode && <link rel="manifest" href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/manifest.webmanifest`} />}
       </head>
       <body className="min-h-screen font-sans">

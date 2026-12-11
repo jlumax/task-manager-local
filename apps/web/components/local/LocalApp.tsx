@@ -5,6 +5,8 @@ import Image from 'next/image';
 import { MessagesSquare, X } from 'lucide-react';
 import { useTaskStore } from '@/store/taskStore';
 import { LOCAL_WORKSPACE_ID } from '@/lib/app-mode';
+import { fontFamilies } from '@/lib/font-families';
+import { loadFontStyles } from '@/lib/font-loader';
 import { seedLocalDemoDataIfNeeded } from '@/lib/local-demo-data';
 import Header from '@/components/layout/Header';
 import ViewToggle from '@/components/layout/ViewToggle';
@@ -23,14 +25,6 @@ import ServiceWorkerRegistration from './ServiceWorkerRegistration';
 import VisitorStats from './VisitorStats';
 import WelcomeGate from '@/components/local/WelcomeGate';
 
-const fontMap: Record<string, string> = {
-  'noto-sans': "'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-  wenkai: "'LXGW WenKai', 'KaiTi', 'STKaiti', serif",
-  longcang: "'Long Cang', cursive",
-  'zen-old-mincho': "'Zen Old Mincho', serif",
-  'klee-one': "'Klee One', cursive",
-  system: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
-};
 
 export default function LocalApp() {
   return <WelcomeGate><LicensedLocalApp /></WelcomeGate>;
@@ -55,6 +49,10 @@ function LicensedLocalApp() {
   const [showSupport, setShowSupport] = useState(false);
 
   useEffect(() => {
+    loadFontStyles(fontFamily).catch((error) => console.warn('[fonts] 字体样式未加载，使用备用字体', error));
+  }, [fontFamily]);
+
+  useEffect(() => {
     let active = true;
     (async () => {
       useTaskStore.setState({ currentWorkspaceId: LOCAL_WORKSPACE_ID });
@@ -72,7 +70,8 @@ function LicensedLocalApp() {
   useEffect(() => {
     const root = document.documentElement;
     root.setAttribute('data-theme', theme);
-    root.style.setProperty('--font-sans', fontMap[fontFamily] || fontMap['noto-sans']);
+    root.setAttribute('data-font-family', fontFamily);
+    root.style.setProperty('--font-sans', fontFamilies[fontFamily] || fontFamilies['noto-sans']);
     if (customThemeImage && customThemePalette) {
       root.style.setProperty(
         '--custom-background',

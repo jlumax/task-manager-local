@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import { Check, Clipboard, FileDown, Image, Share2 } from 'lucide-react';
 import { Task } from '@/types';
 import { useTaskStore } from '@/store/taskStore';
+import { fontFamilies } from '@/lib/font-families';
 import {
   generateSingleTaskMarkdown,
   captureShareCard,
@@ -79,13 +80,7 @@ export default function TaskShareMenu({ task, triggerClassName }: TaskShareMenuP
   const appSubtitle = useTaskStore((s) => s.appSubtitle);
   const fontFamilyKey = useTaskStore((s) => s.fontFamily);
 
-  const fontMap: Record<string, string> = {
-    'noto-sans': "'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-    'noto-serif': "'Noto Serif SC', 'Songti SC', 'SimSun', serif",
-    'wenkai': "'LXGW WenKai', 'KaiTi', 'STKaiti', serif",
-    'system': "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
-  };
-  const fontFamily = fontMap[fontFamilyKey] || fontMap['noto-sans'];
+  const fontFamily = fontFamilies[fontFamilyKey] || fontFamilies['noto-sans'];
 
   // Click outside (dropdown is portaled, check trigger + dropdown refs)
   useEffect(() => {

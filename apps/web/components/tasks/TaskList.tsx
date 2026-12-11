@@ -8,18 +8,6 @@ import DateFilterButton from '@/components/DateFilterButton';
 import { TaskDetailModal } from './TaskDetailModal';
 import { FilterType } from '@/types';
 import { ListTodo } from 'lucide-react';
-import type { Task } from '@/types';
-
-type QuickFilter = 'due' | 'priority' | 'stale' | null;
-
-function isTodayDeadline(task: Task, today: string) {
-  return !task.completed && !task.stuck && Boolean(task.deadline?.slice(0, 10) === today);
-}
-
-function isStale(task: Task, cutoff: number) {
-  const latest = task.progress.reduce((time, item) => Math.max(time, new Date(item.time).getTime()), new Date(task.createdAt).getTime());
-  return !task.completed && !task.stuck && latest < cutoff;
-}
 
 const filterLabels: Record<FilterType, string> = {
   all: '全部',
@@ -52,24 +40,9 @@ export default function TaskList() {
     dateFilter,
     setDateFilter,
     tasks: allTasks,
-    currentProjectId,
   } = useTaskStore();
 
-  const [quickFilter, setQuickFilter] = useState<QuickFilter>(null);
-  const [showReview, setShowReview] = useState(false);
-  const today = formatLocalDate(new Date());
-  const [weekAgo] = useState(() => Date.now() - 7 * 24 * 60 * 60 * 1000);
-  const scopedTasks = allTasks.filter((task) => !currentProjectId || task.projectId === currentProjectId);
-  const quickCounts = {
-    due: scopedTasks.filter((task) => isTodayDeadline(task, today)).length,
-    priority: scopedTasks.filter((task) => task.priority === 'high' && !task.completed && !task.stuck).length,
-    stale: scopedTasks.filter((task) => isStale(task, weekAgo)).length,
-  };
-  const tasks = getFilteredTasks().filter((task) =>
-    quickFilter === 'due' ? isTodayDeadline(task, today) :
-    quickFilter === 'priority' ? task.priority === 'high' && !task.completed && !task.stuck :
-    quickFilter === 'stale' ? isStale(task, weekAgo) : true
-  );
+  const tasks = getFilteredTasks();
   const stats = getStats();
   const [modalTaskId, setModalTaskId] = useState<string | null>(null);
   const modalTask = useMemo(() => allTasks.find((t) => t.id === modalTaskId), [allTasks, modalTaskId]);
@@ -117,17 +90,6 @@ export default function TaskList() {
         </div>
       </div>
 
-      <div className="local-quick-row" aria-label="任务速览">
-        <span className="local-quick-label">先看这些</span>
-        {([['due', '今天到期', quickCounts.due], ['priority', '高优先级', quickCounts.priority], ['stale', '7 天无进展', quickCounts.stale]] as const).map(([key, label, count]) => (
-          <button key={key} type="button" className={`local-quick-chip ${quickFilter === key ? 'active' : ''}`} onClick={() => {
-            setQuickFilter(quickFilter === key ? null : key);
-            setFilter('all');
-            setDateFilter(null);
-          }}>{label} <strong>{count}</strong></button>
-        ))}
-        <button type="button" className="local-review-link" onClick={() => setShowReview(true)}>本周回顾</button>
-      </div>
       {searchTerm.trim() && <p className="local-search-summary">搜索“{searchTerm.trim()}”：找到 {tasks.length} 条任务（含标题、进展和项目名）</p>}
 
       {tasks.length === 0 ? (
@@ -199,19 +161,6 @@ export default function TaskList() {
           onClose={() => setModalTaskId(null)}
           onNavigateTask={setModalTaskId}
         />
-      )}
-      {showReview && (
-        <div className="local-modal-backdrop" onClick={() => setShowReview(false)}>
-          <section className="local-review-panel" role="dialog" aria-modal="true" aria-labelledby="local-review-title" onClick={(event) => event.stopPropagation()}>
-            <button type="button" className="local-review-close" onClick={() => setShowReview(false)} aria-label="关闭">×</button>
-            <h2 id="local-review-title">本周回顾</h2>
-            <p>最近 7 天完成 {scopedTasks.filter((task) => task.completedAt && new Date(task.completedAt).getTime() >= weekAgo).length} 条任务，新增 {scopedTasks.flatMap((task) => task.progress).filter((item) => new Date(item.time).getTime() >= weekAgo).length} 条进展。</p>
-            <h3>最近有进展</h3>
-            <ul>{scopedTasks.filter((task) => task.progress.some((item) => new Date(item.time).getTime() >= weekAgo)).slice(0, 8).map((task) => <li key={task.id}>{task.title}</li>)}</ul>
-            <h3>值得继续跟进</h3>
-            <ul>{scopedTasks.filter((task) => isStale(task, weekAgo)).slice(0, 8).map((task) => <li key={task.id}>{task.title}</li>)}</ul>
-          </section>
-        </div>
       )}
     </div>
   );
